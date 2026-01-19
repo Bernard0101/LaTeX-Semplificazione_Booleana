@@ -1,0 +1,825 @@
+\documentclass{article}
+
+\usepackage{cancel}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{karnaugh-map}
+\usepackage{circuitikz}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{circuitikz}
+\usetikzlibrary{shapes.gates.logic.US}
+
+\begin{document}
+
+\title{Progetto fondamenti d'informatica}
+\author{Bernardo Geo Vercoza Cometto[IN05A00121]}
+\date{Anno accademico 2025/2026}
+
+
+\maketitle
+
+\section{identificazione della funzione Booleana}
+
+\subsection{estraendo parte numerica}
+Per estrarre la funzione Booleana dal numero di matricola [IN05A00121] si seguono alcuni passaggi. Prima staco i caratteri numerici dei caratteri alfabetici, cosi ricavando il numero: 0500121. poi divido questo risultato per $2^{2^4}=65536$ ottenendo questo numero come risultato
+
+\begin{equation}
+0500121 : 2^{2^4}=65536*7 + 41369
+\end{equation}
+
+\subsection{trasformazione in base binaria}
+per effettuare la trasformazione di base da un numero in base decimale ad un in base binaria, divido continuamente per due, ricavando ogni resto come uno o zero
+
+$$[\
+\begin{array}{r||c}
+	42510 & 0 \\
+	21255 & 1 \\
+	10627 & 1 \\
+	5313 & 1 \\
+	2656 & 0 \\
+	1328 & 0 \\
+	664 & 0 \\
+	332 & 0 \\
+	166 & 0 \\
+	83 & 1 \\
+	41 & 1 \\
+	20 & 0 \\
+	10 & 0 \\
+	5 & 1 \\
+	2 & 0 \\
+	1 & 1 \\
+	0 & -
+\end{array}
+$$
+$$
+\begin{array}{c}
+	\uparrow \\
+	\phantom{0} \\
+	\phantom{0} \\
+	\phantom{0} \\
+	\phantom{0} \\
+	\phantom{0} \\
+	\phantom{0} \\
+	\phantom{0} \\
+	\phantom{0} \\
+	\phantom{0} \\
+	\phantom{0} \\
+	\phantom{0} \\
+	\phantom{0} \\
+	\phantom{0} \\
+	\phantom{0} \\
+	\phantom{0} \\
+	\phantom{0} \\
+\end{array}
+$$
+
+per leggere il risultato si comincia di basso verso l'alto, dunque il numero $41369_{10}$ in base binaria corrisponde a $1010000110011001_2$
+
+\subsection{costruzione della funzione Booleana}
+per costruire la funzione booleana utilizzo 4 bit di entrata necessari per codificare il numero di 16 bit cioe $2^4$ e uno di uscita, dove i bit di entrata corrispondono alle variabili (x,y,z,w) e quelli di uscita corrispondono al numero binario ricavato come si segue $1010000110011001_2$ identificato dalla colonna f
+
+$$
+\begin{tabular}{cccc || c}
+	(x, & y, & z, & w) & f \\
+	\hline
+	 0 & 0 & 0 & 0 & 1 \\
+	 0 & 0 & 0 & 1 & 0 \\
+	 0 & 0 & 1 & 0 & 1 \\
+	 0 & 0 & 1 & 1 & 0 \\
+	 0 & 1 & 0 & 0 & 0 \\
+	 0 & 1 & 0 & 1 & 0 \\
+	 0 & 1 & 1 & 0 & 0 \\
+	 0 & 1 & 1 & 1 & 1 \\
+	 1 & 0 & 0 & 0 & 1 \\
+	 1 & 0 & 0 & 1 & 0 \\
+	 1 & 0 & 1 & 0 & 0 \\
+	 1 & 0 & 1 & 1 & 1 \\
+	 1 & 1 & 0 & 0 & 1 \\
+	 1 & 1 & 0 & 1 & 0 \\ 
+	 1 & 1 & 1 & 0 & 0 \\
+	 1 & 1 & 1 & 1 & 1 \\
+
+	 
+	
+\end{tabular}	
+$$
+
+\subsection{codifica dei minterm}
+La seguente tabella mostra la mappatura tra l'indice del Minterm ($m_n$), la sua espressione di prodotto canonico, le variabili di ingresso e il valore di uscita ($f$) derivato dal numero binario $1010000110011001_2$.
+
+\begin{center}
+	\begin{tabular}{|c | c | c c c c | c|}
+		\hline
+		$m_n$ & Prodotto Canonico & $x$ & $y$ & $z$ & $w$ & $f$ \\
+		\hline
+		\textcolor{orange}{$m_0$} & $\bar{x}\bar{y}\bar{z}\bar{w}$ & 0 & 0 & 0 & 0 & \textcolor{orange}{1} \\
+		$m_1$ & $\bar{x}\bar{y}\bar{z}w$ & 0 & 0 & 0 & 1 & 0 \\
+		\textcolor{orange}{$m_2$} & $\bar{x}\bar{y}z\bar{w}$ & 0 & 0 & 1 & 0 & \textcolor{orange}{1} \\
+		$m_3$ & $\bar{x}\bar{y}zw$ & 0 & 0 & 1 & 0 & 0 \\
+	    $m_4$ & $\bar{x}y\bar{z}\bar{w}$ & 0 & 1 & 0 & 0 & 0 \\
+		$m_5$ & $\bar{x}y\bar{z}w$ & 0 & 1 & 0 & 1 & 0 \\
+		$m_6$ & $\bar{x}yz\bar{w}$ & 0 & 1 & 1 & 0 & 0 \\
+		\textcolor{orange}{$m_7$} & $\bar{x}yzw$ & 0 & 1 & 1 & 1 & \textcolor{orange}{1} \\
+		\textcolor{orange}{$m_8$} & $x\bar{y}\bar{z}\bar{w}$ & 1 & 0 & 0 & 0 & \textcolor{orange}{1} \\
+		$m_9$ & $x\bar{y}\bar{z}w$ & 1 & 0 & 0 & 1 & 0 \\
+		$m_{10}$ & $x\bar{y}z\bar{w}$ & 1 & 0 & 1 & 0 & 0 \\
+		\textcolor{orange}{$m_{11}$} & $x\bar{y}zw$ & 1 & 0 & 1 & 1 & \textcolor{orange}{1} \\
+		\textcolor{orange}{$m_{12}$} & $xy\bar{z}\bar{w}$ & 1 & 1 & 0 & 0 & \textcolor{orange}{1} \\
+		$m_{13}$ & $xy\bar{z}w$ & 1 & 1 & 0 & 1 & 0 \\
+		$m_{14}$ & $xyz\bar{w}$ & 1 & 1 & 1 & 0 & 0 \\
+		\textcolor{orange}{$m_{15}$} & $xyzw$ & 1 & 1 & 1 & 1 & \textcolor{orange}{1} \\
+		\hline
+	\end{tabular}
+\end{center}
+
+
+cosi prendendo i valori di f con uscita 1 e eseguendo la somma di prodotti, ottengo i seguenti minterms: $f(x,y,z,w)=\textcolor{orange}{m_0+m_2+m_7+m_8+m_{11}+m_{12}+m_{15}}=\bar{x}\bar{y}\bar{z}\bar{w}+\bar{x}\bar{y}z\bar{w}+\bar{x}yzw+x\bar{y}\bar{z}\bar{w}+x\bar{y}zw+xy\bar{z}\bar{w}+xyzw$
+
+\subsection{codifica dei maxterm}
+Già questa tabella presenta la codifica in maxterm della funzione booleana, cioe un prodotto di somme
+
+\begin{center}
+	\begin{tabular}{|c | c | cccc | c |}
+				\hline
+				$M_n$ & Somma Canonica & $x$ & $y$ & $z$ & $w$ & $f$ \\
+				\hline
+				$M_0$ & $x + y + z + w$ & 0 & 0 & 0 & 0 & 1 \\
+				\textcolor{green}{$M_1$} & $x + y + z + \bar{w}$ & 0 & 0 & 0 & 1 & \textcolor{green}{0} \\
+				\textcolor{green}{$M_2$} & $x + y + \bar{z} + w$ & 0 & 0 & 1 & 0 & 1 \\
+				$M_3$ & $x + y + \bar{z} + \bar{w}$ & 0 & 0 & 1 & 1 & \textcolor{green}{0} \\
+				$M_4$ & $x + \bar{y} + z + w$ & 0 & 1 & 0 & 0 & \textcolor{green}{0} \\
+				\textcolor{green}{$M_5$} & $x + \bar{y} + z + \bar{w}$ & 0 & 1 & 0 & 1 & \textcolor{green}{0} \\
+				\textcolor{green}{$M_6$} & $x + \bar{y} + \bar{z} + w$ & 0 & 1 & 1 & 0 & \textcolor{green}{0} \\
+				$M_7$ & $x + \bar{y} + \bar{z} + \bar{w}$ & 0 & 1 & 1 & 1 & 1 \\
+				$M_8$ & $\bar{x} + y + z + w$ & 1 & 0 & 0 & 0 & 1 \\
+				\textcolor{green}{$M_9$} & $\bar{x} + y + z + \bar{w}$ & 1 & 0 & 0 & 1 & \textcolor{green}{0} \\
+				\textcolor{green}{$M_{10}$} & $\bar{x} + y + \bar{z} + w$ & 1 & 0 & 1 & 0 & \textcolor{green}{0} \\
+				$M_{11}$ & $\bar{x} + y + \bar{z} + \bar{w}$ & 1 & 0 & 1 & 1 & 1 \\
+				\textcolor{green}{$M_{12}$} & $\bar{x} + \bar{y} + z + w$ & 1 & 1 & 0 & 0 & 1 \\
+				\textcolor{green}{$M_{13}$} & $\bar{x} + \bar{y} + z + \bar{w}$ & 1 & 1 & 0 & 1 & \textcolor{green}{0} \\
+				$M_{14}$ & $\bar{x} + \bar{y} + \bar{z} + w$ & 1 & 1 & 1 & 0 & \textcolor{green}{0} \\
+				\textcolor{green}{$M_{15}$} & $\bar{x} + \bar{y} + \bar{z} + \bar{w}$ & 1 & 1 & 1 & 1 & 1 \\
+				\hline
+	\end{tabular}
+\end{center}
+
+prendendo i risultati dove f=0 e eseguendo il prodotto delle somme, ottengo il seguente risultato: $f(x,y,z,w)=\textcolor{green}{M_1*M_3*M_4*M_5*M_6M_9*M_{10}*M_{13}*M_{14}}=(x+y+z+\bar{w})*(x+y+\bar{z}+\bar{w})*(x+\bar{y}+z+w)*(x+\bar{y}+z+w)*(x+\bar{y}+z+\bar{w})*(x+\bar{y}+\bar{z}+w)*(\bar{x}+y+z+\bar{w})*(\bar{x}+y+\bar{z}+w)*(\bar{x}+\bar{y}+z+\bar{w})*(\bar{x}+\bar{y}+\bar{z}+w)$
+
+
+\section{Semplificazione della funzione Booleana}
+Per eseguire la semplficazione della funzione booleana ottenuta, basta utilizzare i teoremi e gli assiomi dell'algebra Booleana.
+
+\subsection{Semplificazione minterm}
+eseguo adesso la semplificazione della funzione Booleana data dai minterm, utilizzo gli assiomi e teoremi studiati in sala per ridurre la funzione in una forma minima
+
+\begin{align*}
+	f(x,y,z,w) &=\textcolor{orange}{\bar{x}\bar{y}\bar{z}\bar{w}}+\textcolor{orange}{\bar{x}\bar{y}z\bar{w}}+\textcolor{orange}{\bar{x}yzw}+\textcolor{orange}{x\bar{y}\bar{z}\bar{w}}+x\bar{y}zw+\textcolor{orange}{xy\bar{y}\bar{w}}+\textcolor{orange}{xyzw} \\
+	&\stackrel{\color{orange}A6}{=}\bar{x}\bar{y}\bar{w}(\textcolor{orange}{z+\bar{z}})+yzw(\textcolor{orange}{x+\bar{x}})+x\bar{z}\bar{w}(\textcolor{orange}{y+\bar{y}})+x\bar{y}zw \\
+	&\stackrel{\color{orange}A7}{=}\bar{x}\bar{y}\bar{w}+yzw+x\bar{z}\bar{w}+x\bar{y}zw\\
+	&\stackrel{\color{orange}T1}{=}\bar{x}\bar{y}\bar{w}+yzw+\textcolor{orange}{yzw}+x\bar{z}\bar{w}+x\bar{y}zw \\
+	&\stackrel{\color{orange}A7}{=}\bar{x}\bar{y}\bar{w}+yzw+\textcolor{orange}{yzw(x+\bar{x})}+x\bar{z}\bar{w}+x\bar{y}zw \\
+	&\stackrel{\color{orange}A7}{=}\bar{x}\bar{y}\bar{w}+yzw+\textcolor{orange}{xyzw}+\bar{x}yzw+x\bar{z}\bar{w}+\textcolor{orange}{x\bar{y}zw} \\
+	&\stackrel{\color{orange}A6}{=}\bar{x}\bar{y}\bar{w}+x\bar{z}\bar{w}+yzw+xzw(\textcolor{orange}{y+\bar{y}}) \\
+	&\stackrel{\color{orange}A7}{=}\bar{x}\bar{y}\bar{w}+x\bar{z}\bar{w}+yzw+xzw
+\end{align*}
+
+cosi ottengo che la funzione booleana data dai minterm in sua forma semplificata sara data dalla seguente spressione: $f(x,y,z,w)=\bar{x}\bar{y}\bar{w}+x\bar{z}\bar{w}+yzw+xzw$
+
+
+\subsection{Semplificazione maxterm}
+adesso eseguo la semplificazione della funzione booleana data dai maxterm, anche utilizzando i teoremi e assiomi dell'algebra Booleana:
+
+\begin{align*}
+	f(x,y,z,w)&=\textcolor{green}{(x+y+z+\bar{w})}*\textcolor{green}{(x+y+\bar{z}+\bar{w})}*\textcolor{green}{(x+\bar{y}+z+w)}*\textcolor{green}{(x+\bar{y}+z+\bar{w})}*(x+\bar{y}+\bar{z}+w)*(\bar{x}+y+z+\bar{w})*(\bar{x}+y+\bar{z}+w)*(\bar{x}+\bar{y}+z+\bar{w})*(\bar{x}+\bar{y}+\bar{z}+w) \\ 
+	&\stackrel{\color{green}A6}{=}(x+y+\bar{w}+(\textcolor{green}{z*\bar{z}}))*(x+\bar{y}+z+(\textcolor{green}{w*\bar{w}}))*(x+\bar{y}+\bar{z}+w)*(\bar{x}+y+z+\bar{w})*(\bar{x}+y+\bar{z}+w)*(\bar{x}+\bar{y}+z+\bar{w})*(\bar{x}+\bar{y}+\bar{z}+w) \\
+	&\stackrel{\color{green}A7}{=}(x+y+\bar{w})*(x+\bar{y}+z)*(\textcolor{green}{x+\bar{y}+\bar{z}+w})*(\textcolor{green}{\bar{x}+y+z+\bar{w}})*(\bar{x}+y+\bar{z}+w)*(\textcolor{green}{\bar{x}+\bar{y}+z+\bar{w}})*(\textcolor{green}{\bar{x}+\bar{y}+\bar{z}+w}) \\
+	&\stackrel{\color{green}A6}{=}(x+y+\bar{w})*(x+\bar{y}+z)*(\bar{y}+\bar{z}+w+(\textcolor{green}{x*\bar{x}}))*(\bar{x}+z+\bar{w}+(\textcolor{green}{y*\bar{y}}))*(\bar{x}+y+\bar{z}+w) \\
+	&\stackrel{\color{green}A7}{=}(x+y+\bar{w})*(x+y+\bar{w})*(x+\bar{y}+z)*(\bar{y}+\bar{z}+w)*(\bar{x}+z+\bar{w})*(\bar{x}+y+\bar{z}+w) \\
+\end{align*}
+
+\subsection{verifica dell'equivalenza dei risultati minterm maxterm}
+Adesso verifico che la funzione trovata attraverso i minterm sia equivalente a quella trovata nei maxterm. Per fare questo prendo la funzione maxterm finale e la trasformo utilizzando anche i teoremi e assiomi fino ad arrivare nella funzione data dai minterm, cosi comprovando che entrambi sono equivalenti
+
+\begin{align*}
+	f(x,y,z,w)=&(x+y+\bar{w})*(x+\bar{y}+z)*(\bar{y}+\bar{z}+w)*(\bar{x}+z+\bar{w})*(\bar{x}+y+\bar{z}+w) \\
+	&\stackrel{\color{blue}A6}{=}[x+(y+\bar{w})*(\bar{y}+z)]*(\bar{y}+\bar{z}+w)*[\bar{x}+(z+\bar{w})*(y+\bar{z}+w)] \\
+	&\stackrel{\color{blue}A6}{=}[x+(\textcolor{blue}{y\bar{y}}+yz\bar{y}\bar{w}+z\bar{w})]*(\bar{y}+\bar{z}+w)*[\bar{x}+(yz+\textcolor{blue}{z\bar{z}}+zw+y\bar{w}+\bar{z}\bar{w}+\textcolor{blue}{w\bar{w}})] \\
+	&\stackrel{\color{blue}A7}{=}(\textcolor{blue}{x+yz+\bar{y}\bar{w}+z\bar{w}})*(\bar{y}+\bar{z}+w)*(\textcolor{blue}{\bar{x}+yz+zw+y\bar{w}+\bar{z}\bar{w}}) \\
+	&\stackrel{\color{blue}A6}{=}[yz+(\textcolor{blue}{x\bar{x}}+xzw+xy\bar{w}+x\bar{z}\bar{w}+\bar{x}\bar{y}\bar{w}+\textcolor{blue}{\bar{y}yz\bar{w}}+\textcolor{blue}{\bar{y}zw\bar{w}}+\textcolor{blue}{\bar{y}y\bar{w}w}+\bar{y}\bar{z}\bar{w}+\bar{x}z\bar{w}+yz\bar{w}+\textcolor{blue}{z\bar{w}w}+yz\bar{w}+\textcolor{blue}{z\bar{z}\bar{w}})] \\
+	&\stackrel{\color{blue}A7}{=}(yz+xzw+xy\bar{w}+x\bar{z}\bar{w}+\bar{x}\bar{y}\bar{w}+\bar{y}\bar{z}\bar{w}+\bar{x}z\bar{w}+yz\bar{w})*(\bar{y}+\bar{z}+w) \\
+	&\stackrel{\textcolor{blue}A6}{=}(\cancel{y\bar{y}z}+x\bar{y}zw+\cancel{xy\bar{y}\bar{w}}+x\bar{y}\bar{z}\bar{w}+x\bar{y}\bar{z}\bar{w}+\bar{x}\bar{y}\bar{w}+\bar{y}\bar{z}\bar{w}+\bar{x}\bar{y}z\bar{w}+\cancel{y\bar{y}z\bar{w}}+\cancel{yz\bar{z}}+\cancel{xz\bar{z}w}+xy\bar{z}\bar{w}+x\bar{z}\bar{w}+\bar{x}\bar{y}\bar{z}\bar{w}+\bar{x}\bar{y}\bar{z}\bar{w}+\bar{y}\bar{z}\bar{z}\bar{w}+\cancel{\bar{x}z\bar{z}\bar{w}}+\cancel{yz\bar{z}\bar{w}}+yzw+xzww+\cancel{xyw\bar{w}}+\cancel{x\bar{z}w\bar{w}}+\cancel{\bar{x}\bar{y}w\bar{w}}+\cancel{\bar{y}\bar{z}w\bar{w}}+\cancel{\bar{x}zw\bar{w}}+\cancel{yzw\bar{w}}) \\ 
+	&\stackrel{\color{blue}A7}{=}x\bar{y}zw+\textcolor{blue}{x\bar{y}\bar{z}\bar{w}}+\textcolor{blue}{x\bar{y}\bar{z}\bar{w}}+\bar{x}\bar{y}\bar{w}+\textcolor{blue}{\bar{y}\bar{z}\bar{w}}+\bar{x}\bar{y}z\bar{w}+xy\bar{z}\bar{w}+x\bar{z}\bar{w}+\bar{x}\bar{y}\bar{z}\bar{w}+\textcolor{blue}{\bar{y}\bar{z}\bar{z}\bar{w}}+yzw+\textcolor{blue}{xzww} \\
+	&\stackrel{\color{blue}T1}{=}\cancel{x\bar{y}zw}+\textcolor{blue}{x\bar{y}\bar{z}\bar{w}}+\textcolor{blue}{\bar{x}\bar{y}\bar{w}}+\bar{y}\bar{z}\bar{w}+\textcolor{blue}{\bar{x}\bar{y}z\bar{w}}+\textcolor{blue}{xy\bar{z}\bar{w}}+\textcolor{blue}{\bar{x}\bar{y}\bar{z}\bar{w}}+yzw+xzw \\
+	&\stackrel{\color{blue}A6}{=}\bar{x}\bar{y}\bar{w}(\textcolor{blue}{1+z+\bar{z}})+yzw+x\bar{z}\bar{w}(\textcolor{blue}{\bar{y}+y+1}+x\bar{y}zw) \\
+	&\stackrel{\color{blue}A7}{=}\bar{x}\bar{y}\bar{w}+yzw+x\bar{z}\bar{w}+x\bar{y}zw \\
+	&\stackrel{\color{blue}T1}{=}\bar{x}\bar{y}\bar{w}+yzw+\textcolor{blue}{yzw}+x\bar{z}\bar{w}+x\bar{y}zw \\
+	&\stackrel{\color{blue}A7}{=}\bar{x}\bar{y}\bar{w}+yzw+\textcolor{blue}{yzw(x+\bar{x})}+x\bar{z}\bar{w}+x\bar{y}zw \\
+	&\stackrel{\color{blue}A7}{=}\bar{x}\bar{y}\bar{w}+yzw+\textcolor{blue}{xyzw}+\bar{x}yzw+x\bar{z}\bar{w}+\textcolor{blue}{x\bar{y}zw} \\
+	&\stackrel{\color{blue}A6}{=}\bar{x}\bar{y}\bar{w}+x\bar{z}\bar{w}yzw+xzw(\textcolor{blue}{y+\bar{y}}) \\
+	&\stackrel{\color{blue}A7}{=}\bar{x}\bar{y}\bar{w}+x\bar{z}\bar{w}+yzw+xzw \\
+\end{align*}
+
+\clearpage
+
+\section{Semplificazione tramite la mappa di karnaugh}
+	Adesso eseguo la semplificazione della funzione booleana utilizzando la mappa di karnaugh che permette di arrivare alla forma semplificata con un approccio diverso. 
+
+
+
+\subsection{costruzione della mappa}
+	Per fare questo prima costruisco la mappa in un formato matriciale 4x4 dato che abbiamo 16 bit e 4 variabili nella funzione, in seguito metto un uno in ogni coordinata (x,y,z,w) della mappa d'accordo con la funzione booleana, cosi ottengo la seguente mappa:
+
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[scale=1.2, every node/.style={minimum size=0.8cm}]
+		
+		% 1. Disegno della Griglia 4x4
+		% Le coordinate (0,0) sono in basso a sinistra.
+		\draw[step=1cm, thin] (0,0) grid (4,4);
+		
+		% 2. Etichette delle Variabili (Intestazioni)
+		\node at (-0.8, 4.5) {$xy$};
+		\node at (2, 5.2) {$zw$};
+		
+		% Etichette Righe (xy - Ordine Gray: 00, 01, 11, 10)
+		\node at (-0.5, 3.5) {00};
+		\node at (-0.5, 2.5) {01};
+		\node at (-0.5, 1.5) {11};
+		\node at (-0.5, 0.5) {10};
+		
+		% Etichette Colonne (zw - Ordine Gray: 00, 01, 11, 10)
+		\node at (0.5, 4.5) {00};
+		\node at (1.5, 4.5) {01};
+		\node at (2.5, 4.5) {11};
+		\node at (3.5, 4.5) {10};
+		
+		% 3. Inserimento dei Valori (1 e 0)
+		% Le celle che contengono 1 sono: m0, m2, m3, m8, m12, m13, m14, m15
+		
+		% Riga 00 (y=3.5)
+		\node at (0.5, 3.5) {\textbf{1}}; % m0
+		\node at (1.5, 3.5) {\textbf{0}}; % m2
+		\node at (2.5, 3.5) {\textbf{0}}; % m3
+		\node at (3.5, 3.5) {\textbf{1}}; % m2
+		
+		% Riga 01 (y=2.5)
+		\node at (0.5, 2.5) {0};
+		\node at (1.5, 2.5) {0};
+		\node at (2.5, 2.5) {1};
+		\node at (3.5, 2.5) {0};
+		
+		% Riga 11 (y=1.5)
+		\node at (0.5, 1.5) {\textbf{1}}; % m12
+		\node at (1.5, 1.5) {\textbf{0}}; % m13
+		\node at (2.5, 1.5) {\textbf{1}}; % m15
+		\node at (3.5, 1.5) {\textbf{0}}; % m14
+		
+		% Riga 10 (y=0.5)
+		\node at (0.5, 0.5) {\textbf{1}}; % m8
+		\node at (1.5, 0.5) {0};
+		\node at (2.5, 0.5) {\textbf{1}};
+		\node at (3.5, 0.5) {0};
+
+	\end{tikzpicture}
+\end{figure}
+
+\clearpage
+
+\subsection{individuazione dei sottocubi}
+	In seguito individuo i possibili gruppi di uni che potrebbero formare i sottocubi della mappa e tramite questi costruo la funzione booleana simplificata per poi compararla con la funzione booleana ricavata dei termini minimi
+
+
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[scale=1.2, every node/.style={minimum size=0.8cm}]
+		
+		% 1. Disegno della Griglia 4x4
+		% Le coordinate (0,0) sono in basso a sinistra.
+		\draw[step=1cm, thin] (0,0) grid (4,4);
+		
+		% 2. Etichette delle Variabili (Intestazioni)
+		\node at (-0.8, 4.5) {$xy$};
+		\node at (2, 5.2) {$zw$};
+		
+		% Etichette Righe (xy - Ordine Gray: 00, 01, 11, 10)
+		\node at (-0.5, 3.5) {00};
+		\node at (-0.5, 2.5) {01};
+		\node at (-0.5, 1.5) {11};
+		\node at (-0.5, 0.5) {10};
+		
+		% Etichette Colonne (zw - Ordine Gray: 00, 01, 11, 10)
+		\node at (0.5, 4.5) {00};
+		\node at (1.5, 4.5) {01};
+		\node at (2.5, 4.5) {11};
+		\node at (3.5, 4.5) {10};
+		
+		% 3. Inserimento dei Valori (1 e 0)
+		% Le celle che contengono 1 sono: m0, m2, m3, m8, m12, m13, m14, m15
+		
+		% Riga 00 (y=3.5)
+		\node at (0.5, 3.5) {\textbf{1}}; % m0
+		\node at (1.5, 3.5) {\textbf{0}}; % m2
+		\node at (2.5, 3.5) {\textbf{0}}; % m3
+		\node at (3.5, 3.5) {\textbf{1}}; % m2
+		
+		% Riga 01 (y=2.5)
+		\node at (0.5, 2.5) {0};
+		\node at (1.5, 2.5) {0};
+		\node at (2.5, 2.5) {1};
+		\node at (3.5, 2.5) {0};
+		
+		% Riga 11 (y=1.5)
+		\node at (0.5, 1.5) {\textbf{1}}; % m12
+		\node at (1.5, 1.5) {\textbf{0}}; % m13
+		\node at (2.5, 1.5) {\textbf{1}}; % m15
+		\node at (3.5, 1.5) {\textbf{0}}; % m14
+		
+		% Riga 10 (y=0.5)
+		\node at (0.5, 0.5) {\textbf{1}}; % m8
+		\node at (1.5, 0.5) {0};
+		\node at (2.5, 0.5) {\textbf{1}};
+		\node at (3.5, 0.5) {0};
+		
+		% 4. Disegno dei Sottocubi (Primi Implicanti)
+		% (x_min, y_min) rectangle (x_max, y_max)
+		
+		% SOTTOCUBO 1: 1x4 (Riga xy=11) -> Termine: xy
+		% Copre le 4 celle della riga (da x=0 a x=4, da y=1 a y=2)
+		\draw[red, line width=2pt, rounded corners=5pt] (3,1) rectangle (2, 3); 
+		
+		\draw[blue, line width=2pt, rounded corners=5pt] (3,1) rectangle (2,0);
+		
+		\draw[orange, line width=2pt, rounded corners=5pt](0,0) rectangle (1,2);
+		
+		\draw[green!60!black, line width=2pt, rounded corners=5pt] (0, 4) rectangle (1, 3);
+		
+		\draw[green!60!black, line width=2pt, rounded
+		corners=5pt] (4,4) rectangle (3,3);
+		
+		
+		
+	\end{tikzpicture}
+	\caption{Mappa di Karnaugh prima configurazione per $f(x, y, z, w)$}
+	Allora tramite la mappa e i suoi sottocubi formati, ricavo che una configurazione possibile per la spressione booleana finale sarabbe: 
+	$
+	\underbrace{\textcolor{green}{\bar{x}\bar{y}\bar{w}}}_{\text{Sottocubo 1}}+
+	\underbrace{\textcolor{orange}{x\bar{z}\bar{w}}}_{\text{Sottocubo 2}}+
+	\underbrace{\textcolor{red}{yzw}}_{\text{Sottocubo 3}}+
+	\underbrace{\textcolor{blue}{x\bar{y}zw}}_{\text{Sottocubo 4}}
+	$
+\end{figure}
+
+
+
+\begin{figure}[h]
+	\centering
+	\begin{tikzpicture}[scale=1.2, every node/.style={minimum size=0.8cm}]
+		
+		% 1. Disegno della Griglia 4x4
+		% Le coordinate (0,0) sono in basso a sinistra.
+		\draw[step=1cm, thin] (0,0) grid (4,4);
+		
+		% 2. Etichette delle Variabili (Intestazioni)
+		\node at (-0.8, 4.5) {$xy$};
+		\node at (2, 5.2) {$zw$};
+		
+		% Etichette Righe (xy - Ordine Gray: 00, 01, 11, 10)
+		\node at (-0.5, 3.5) {00};
+		\node at (-0.5, 2.5) {01};
+		\node at (-0.5, 1.5) {11};
+		\node at (-0.5, 0.5) {10};
+		
+		% Etichette Colonne (zw - Ordine Gray: 00, 01, 11, 10)
+		\node at (0.5, 4.5) {00};
+		\node at (1.5, 4.5) {01};
+		\node at (2.5, 4.5) {11};
+		\node at (3.5, 4.5) {10};
+		
+		% 3. Inserimento dei Valori (1 e 0)
+		% Le celle che contengono 1 sono: m0, m2, m3, m8, m12, m13, m14, m15
+		
+		% Riga 00 (y=3.5)
+		\node at (0.5, 3.5) {\textbf{1}}; % m0
+		\node at (1.5, 3.5) {\textbf{0}}; % m2
+		\node at (2.5, 3.5) {\textbf{0}}; % m3
+		\node at (3.5, 3.5) {\textbf{1}}; % m2
+		
+		% Riga 01 (y=2.5)
+		\node at (0.5, 2.5) {0};
+		\node at (1.5, 2.5) {0};
+		\node at (2.5, 2.5) {1};
+		\node at (3.5, 2.5) {0};
+		
+		% Riga 11 (y=1.5)
+		\node at (0.5, 1.5) {\textbf{1}}; % m12
+		\node at (1.5, 1.5) {\textbf{0}}; % m13
+		\node at (2.5, 1.5) {\textbf{1}}; % m15
+		\node at (3.5, 1.5) {\textbf{0}}; % m14
+		
+		% Riga 10 (y=0.5)
+		\node at (0.5, 0.5) {\textbf{1}}; % m8
+		\node at (1.5, 0.5) {0};
+		\node at (2.5, 0.5) {\textbf{1}};
+		\node at (3.5, 0.5) {0};
+		
+		% 4. Disegno dei Sottocubi (Primi Implicanti)
+		% (x_min, y_min) rectangle (x_max, y_max)
+		
+		% SOTTOCUBO 1: 1x4 (Riga xy=11) -> Termine: xy
+		% Copre le 4 celle della riga (da x=0 a x=4, da y=1 a y=2)
+		\draw[red, line width=2pt, rounded corners=5pt] (3,3) rectangle (2, 2); 
+		
+		\draw[blue, line width=2pt, rounded corners=5pt] (2,0) rectangle (3,2);
+		
+		\draw[orange, line width=2pt, rounded corners=5pt](0,0) rectangle (1,2);
+		
+		\draw[green!60!black, line width=2pt, rounded corners=5pt] (0, 4) rectangle (1, 3);
+		
+		\draw[green!60!black, line width=2pt, rounded
+		corners=5pt] (4,4) rectangle (3,3);
+		
+		
+		
+	\end{tikzpicture}
+	\caption{Mappa di Karnaugh seconda configurazione per $f(x, y, z, w)$}
+	Questa mappa rappresenta una seconda possibile combinazione di sottocubi possibili: 
+	$
+	\underbrace{\textcolor{green}{\bar{x}\bar{y}\bar{w}}}_{\text{Sottocubo 1}}+
+	\underbrace{\textcolor{orange}{x\bar{z}\bar{w}}}_{\text{Sottocubo 2}}+
+	\underbrace{\textcolor{blue}{xzw}}_{\text{Sottocubo 3}}+
+	\underbrace{\textcolor{red}{\bar{x}yzw}}_{\text{Sottocubo 4}}
+	$
+\end{figure}
+
+
+\clearpage
+
+
+
+\subsection{Comparazione risultati}
+Analizzando entrambi risultati ricavati delle due mappe di karnaugh notiamo che quello piu vicino al risultato ricavato dalla semplificazione minterm, e quello della prima configurazione cioe: la funzione: $\bar{x}\bar{y}\bar{w}+x\bar{z}\bar{w}yzw+x\bar{y}zw$, che tramite alcuni passaggi algebrici, si e possibile ricavare lo stesso risultato dato dalla semplificazione minterm.
+
+
+\clearpage
+
+
+\section{Semplificazione con Metodo Tabellare Quine Mcluskey}
+Eseguo adesso la semplificazione della funzione utilizzando il metodo tabellare di Quine Mcluskey. 
+
+\subsection{costruzione della tabella di livelli}
+il Primo passo e costruire la tabella di livelli, nella quale ogni riga viene organizzata d'accordo con la quantita di uni contenenuti in essa sempre si basando sulla tabella di verita. Ossia livello 1 ci sono i numeri che contengono uno zero, livello 2, due zeri...
+
+$$
+\begin{tabular}{cccc || c}
+	(x, & y, & z, & w) & f \\
+	\hline
+	0 & 0 & 0 & 0 & 1 \\
+	0 & 0 & 0 & 1 & 0 \\
+	0 & 0 & 1 & 0 & 1 \\
+	0 & 0 & 1 & 1 & 0 \\
+	0 & 1 & 0 & 0 & 0 \\
+	0 & 1 & 0 & 1 & 0 \\
+	0 & 1 & 1 & 0 & 0 \\
+	0 & 1 & 1 & 1 & 1 \\
+	1 & 0 & 0 & 0 & 1 \\
+	1 & 0 & 0 & 1 & 0 \\
+	1 & 0 & 1 & 0 & 0 \\
+	1 & 0 & 1 & 1 & 1 \\
+	1 & 1 & 0 & 0 & 1 \\
+	1 & 1 & 0 & 1 & 0 \\ 
+	1 & 1 & 1 & 0 & 0 \\
+	1 & 1 & 1 & 1 & 1 \\
+\end{tabular}
+$$
+\\
+\\
+$$
+\begin{tabular}{c|c|c|c}
+	
+	\textbf{Minterm} & \textbf{Livello (n)} & \textbf{Coordinate (x,y,z,w)} & \textbf{f} \\ \hline
+	$m_{0}$ & 0 & 0,0,0,0 & 1  \\ \hline
+	$m_{2}$ & 1 & 0,0,1,0 & 1  \\
+	$m_{8}$ & 1 & 1,0,0,0 & 1  \\ \hline
+	$m_{12}$ & 2 & 1,1,0,0 & 1 \\ \hline
+	$m_{7}$ & 3 & 0,1,1,1 & 1  \\
+	$m_{11}$ & 3 & 1,0,1,1 & 1 \\ \hline
+	$m_{15}$ & 4 & 0,0,0,0 & 1 \\
+\end{tabular}
+$$
+
+\clearpage
+
+\subsection{tabella dei termini implicanti}
+adesso con base nella tabella dei livelli appena costruita, faccio comparazioni tra i mintermini affinche sia possibile ridurre, la quantita di varibili necessarie nei mintermini, cioe che sia possibile cancelare le variabili tra i mintermini, e cosi trovare gli implicanti primi, che sono una combinazione tra mintermini in sua forma piu simplificata. Il modo come funziona questa comparazione e prendo due numeri per esempio 1000 e 1010, tutti valori che sono diversi io posso cancelare, quindi in questo caso ricavo il numero 10-0, che e, l'equivalente a $x\bar{y}\bar{z}$. C'e soltanto una regola per eseguire queste comparazioni, solo e possibile fare comparazioni tra mintermini che possiedono solo un valore di differenza tra di loro, per esempio 0000 e 0010 sarebbe una comparazione valida, gia 0000 e 1100 non. Prosseguendo con queste comparazione ricavo la seguente tabella dei termini implicanti 
+
+$$
+\begin{tabular}{c|c|c}
+	\textbf{Implicante} & \textbf{Mintermini} & \textbf{(x,y,z,w)} \\ \hline
+	A & $m(0,2)$ & $0,0,-,0$   \\
+	B & $m(0,8)$ & $-,0,0,0$   \\
+	C & $m(8,12)$ & $1,-,0,0$  \\
+	D & $m(7,15)$ & $-,1,1,1$  \\
+	E & $m(11,15)$ & $1,-,1,1$ \\
+\end{tabular}
+$$
+\\ 
+
+	
+poi con la tabella degli implicanti utilizzo la tabella di copertura per individuare quali implicanti devo aggiungere alla funzione semplificata finale. Il modo per fare questo e, aggiungere due palline per ogni riga, cioe ogni implicante, sotto i rispettivi mintermini che li appartegono, poi scelgo i mintermini che possiedono soltanto una pallina e li sommo, cosi trovando la funzione booleana finale semplificata \\
+	
+\centering
+	
+\begin{tikzpicture}[scale=0.9]
+	% Righe orizzontali per gli implicanti A, B, C, D, E
+	\foreach \y [count=\i] in {A,B,C,D,E} {
+		\draw (0,-\i) -- (7.5,-\i) node[left] at (0,-\i) {\y};
+	}
+	
+	% Colonne verticali per i mintermini (0, 2, 7, 8, 11, 12, 15)
+	\foreach \x [count=\j] in {$m_{0}$,$m_2$,$m_7$,$m_8$,$m_{11}$,$m_{12}$,$m_{15}$} {
+		\draw (\j,-0.5) -- (\j,-5.5) node[below] at (\j,-5.5) {\x};
+	}
+	
+	% --- Posizionamento dei pallini di copertura ---
+	
+	% Riga A: copre 0 e 2. Il 2 ha solo A, quindi pallino ROSSO.
+	\fill[black] (1,-1) circle (3pt); 
+	\fill[red] (2,-1) circle (3pt); 
+	
+	% Riga B: copre 0 e 8. Nessun mintermine è coperto solo da B.
+	\fill[black] (1,-2) circle (3pt);
+	\fill[black] (4,-2) circle (3pt);
+	
+	% Riga C: copre 8 e 12. Il 12 ha solo C, quindi pallino ROSSO.
+	\fill[black] (4,-3) circle (3pt);
+	\fill[red] (6,-3) circle (3pt);
+	
+	% Riga D: copre 7 e 15. Il 7 ha solo D, quindi pallino ROSSO.
+	\fill[red] (3,-4) circle (3pt);
+	\fill[black] (7,-4) circle (3pt);
+	
+	% Riga E: copre 11 e 15. L'11 ha solo E, quindi pallino ROSSO.
+	\fill[red] (5,-5) circle (3pt);
+	\fill[black] (7,-5) circle (3pt);
+	
+\end{tikzpicture}
+ 
+
+quindi in questo caso ottengo che formula finale data dai termini implicanti sia: 
+f(x,y,z,w)=A+C+D+E=$\bar{x}\bar{y}\bar{w}+x\bar{z}\bar{w}+yzw+xzw$ cioe la stessa funzione ricavata dai metodi precedenti, comprovando che questa e la combinazione piu semplificata
+
+\clearpage
+
+\section{Elaborazione dei circuiti elettronici}
+Prosseguo adesso con l'ellaborazione dello schema logico, che rappresenta la funzione booleana, data dai minterm, maxterm, e la sua forma semplficata 
+
+\subsection{Circuito Minterm}
+in seguito l'elaborazione dello schema ciruitale referente ai minterm che sara dato da una somma di prodotti, ossia una porta logica OR che incapsula molte porte logiche AND. il circuito minterm e dato da:
+f(x,y,z,w)=$\bar{x}\bar{y}\bar{z}\bar{w}+\bar{x}\bar{y}z\bar{w}+\bar{x}yzw+x\bar{y}\bar{z}\bar{w}+x\bar{y}zw+xy\bar{z}\bar{w}+xyzw$
+
+
+
+
+\begin{circuitikz}[label distance=2pt]
+	
+	% --- 1. BUS DELLE VARIABILI (Verticali) ---
+	\foreach \var/\x in {x/0, y/1.2, z/2.4, w/3.6} {
+		\node (\var) at (\x, 10.5) {$\var$};
+		\draw (\x, 10.2) -- (\x, -1) node[pos=0] (\var-bus) {}; 
+		
+		\node[not gate US, draw, rotate=-90, scale=0.5] (not\var) at (\x+0.6, 9.5) {};
+		\draw (\x, 9.8) node[circ]{} -- (\x+0.6, 9.8) -- (not\var.input);
+		\draw (not\var.output) -- (\x+0.6, -1) node[pos=0] (not\var-bus) {}; 
+	}
+	
+	% --- 2. PORTE AND (7 Termini) ---
+	% Termine 1: x'y'z'w'
+	\node[and gate US, draw, logic gate inputs=nnnn] (and1) at (7, 8.5) {};
+	\draw (notx-bus |- and1.input 1) node[circ]{} -- (and1.input 1);
+	\draw (noty-bus |- and1.input 2) node[circ]{} -- (and1.input 2);
+	\draw (notz-bus |- and1.input 3) node[circ]{} -- (and1.input 3);
+	\draw (notw-bus |- and1.input 4) node[circ]{} -- (and1.input 4);
+	
+	% Termine 2: x'y'zw'
+	\node[and gate US, draw, logic gate inputs=nnnn] (and2) at (7, 7.2) {};
+	\draw (notx-bus |- and2.input 1) node[circ]{} -- (and2.input 1);
+	\draw (noty-bus |- and2.input 2) node[circ]{} -- (and2.input 2);
+	\draw (z-bus |- and2.input 3) node[circ]{} -- (and2.input 3);
+	\draw (notw-bus |- and2.input 4) node[circ]{} -- (and2.input 4);
+	
+	% Termine 3: x'yzw
+	\node[and gate US, draw, logic gate inputs=nnnn] (and3) at (7, 5.9) {};
+	\draw (notx-bus |- and3.input 1) node[circ]{} -- (and3.input 1);
+	\draw (y-bus |- and3.input 2) node[circ]{} -- (and3.input 2);
+	\draw (z-bus |- and3.input 3) node[circ]{} -- (and3.input 3);
+	\draw (w-bus |- and3.input 4) node[circ]{} -- (and3.input 4);
+	
+	% Termine 4: xy'z'w'
+	\node[and gate US, draw, logic gate inputs=nnnn] (and4) at (7, 4.6) {};
+	\draw (x-bus |- and4.input 1) node[circ]{} -- (and4.input 1);
+	\draw (noty-bus |- and4.input 2) node[circ]{} -- (and4.input 2);
+	\draw (notz-bus |- and4.input 3) node[circ]{} -- (and4.input 3);
+	\draw (notw-bus |- and4.input 4) node[circ]{} -- (and4.input 4);
+	
+	% Termine 5: xy'zw
+	\node[and gate US, draw, logic gate inputs=nnnn] (and5) at (7, 3.3) {};
+	\draw (x-bus |- and5.input 1) node[circ]{} -- (and5.input 1);
+	\draw (noty-bus |- and5.input 2) node[circ]{} -- (and5.input 2);
+	\draw (z-bus |- and5.input 3) node[circ]{} -- (and5.input 3);
+	\draw (w-bus |- and5.input 4) node[circ]{} -- (and5.input 4);
+	
+	% Termine 6: xyz'w'
+	\node[and gate US, draw, logic gate inputs=nnnn] (and6) at (7, 2) {};
+	\draw (x-bus |- and6.input 1) node[circ]{} -- (and6.input 1);
+	\draw (y-bus |- and6.input 2) node[circ]{} -- (and6.input 2);
+	\draw (notz-bus |- and6.input 3) node[circ]{} -- (and6.input 3);
+	\draw (notw-bus |- and6.input 4) node[circ]{} -- (and6.input 4);
+	
+	% Termine 7: xyzw
+	\node[and gate US, draw, logic gate inputs=nnnn] (and7) at (7, 0.7) {};
+	\draw (x-bus |- and7.input 1) node[circ]{} -- (and7.input 1);
+	\draw (y-bus |- and7.input 2) node[circ]{} -- (and7.input 2);
+	\draw (z-bus |- and7.input 3) node[circ]{} -- (and7.input 3);
+	\draw (w-bus |- and7.input 4) node[circ]{} -- (and7.input 4);
+	
+	% --- 3. PORTA OR FINALE (7 Ingressi) ---
+	\node[or gate US, draw, logic gate inputs=nnnnnnn, scale=2.5] (or1) at (11, 4.6) {};
+	
+	% Collegamenti AND -> OR
+	\foreach \i in {1,...,7} {
+		\draw (and\i.output) -- ++(0.4,0) |- (or1.input \i);
+	}
+	
+	% Uscita finale
+	\draw (or1.output) -- ++(0.5,0) node[right] {$F$};
+	
+\end{circuitikz}
+
+
+\clearpage
+
+\subsection{Circuito Maxterm}
+Adesso eseguo la configurazione dello schema logico dato dai maxterm, gia in questo caso il risultato e un prodotto di somme, cioe una porta logica AND, che incapsula molte porte OR, il circuito dato dai maxterm e dato da: f(x,y,z,w)=$(x+y+z+\bar{w})*(x+y+\bar{z}+\bar{w})*(x+\bar{y}+z+w)*(x+\bar{y}+z+w)*(x+\bar{y}+z+\bar{w})*(x+\bar{y}+\bar{z}+w)*(\bar{x}+y+z+\bar{w})*(\bar{x}+y+\bar{z}+w)*(\bar{x}+\bar{y}+z+\bar{w})*(\bar{x}+\bar{y}+\bar{z}+w)$
+
+
+% Riduciamo la scala globale a 0.7 e la distanza tra i nodi
+\begin{circuitikz}[scale=0.7, transform shape, label distance=1pt]
+	
+	% --- 1. BUS DELLE VARIABILI (Più vicini e corti) ---
+	\foreach \var/\x in {x/0, y/1, z/2, w/3} {
+		\node (\var) at (\x, 6.5) {\footnotesize $\var$};
+		\draw (\x, 6.2) -- (\x, -7.5) node[pos=0] (\var-bus) {}; 
+		
+		\node[not gate US, draw, rotate=-90, scale=0.4] (not\var) at (\x+0.5, 5.8) {};
+		\draw (\x, 6) node[circ, scale=0.6]{} -- (\x+0.5, 6) -- (not\var.input);
+		\draw (not\var.output) -- (\x+0.5, -7.5) node[pos=0] (not\var-bus) {}; 
+	}
+	
+	% --- 2. PORTE OR (9 termini, distanza ridotta a 1.3 invece di 2) ---
+	\foreach \n/\pos in {1/4.5, 2/3.2, 3/1.9, 4/0.6, 5/-0.7, 6/-2.0, 7/-3.3, 8/-4.6, 9/-5.9} {
+		\node[or gate US, draw, logic gate inputs=nnnn, scale=0.8] (or\n) at (6, \pos) {};
+	}
+	
+	% Collegamenti Maxtermini (Aggiornati per precisione)
+	\draw (x-bus |- or1.input 1) node[circ, scale=0.6]{} -- (or1.input 1);
+	\draw (y-bus |- or1.input 2) node[circ, scale=0.6]{} -- (or1.input 2);
+	\draw (z-bus |- or1.input 3) node[circ, scale=0.6]{} -- (or1.input 3);
+	\draw (notw-bus |- or1.input 4) node[circ, scale=0.6]{} -- (or1.input 4);
+	
+	\draw (x-bus |- or2.input 1) node[circ, scale=0.6]{} -- (or2.input 1);
+	\draw (y-bus |- or2.input 2) node[circ, scale=0.6]{} -- (or2.input 2);
+	\draw (notz-bus |- or2.input 3) node[circ, scale=0.6]{} -- (or2.input 3);
+	\draw (notw-bus |- or2.input 4) node[circ, scale=0.6]{} -- (or2.input 4);
+	
+	\draw (x-bus |- or3.input 1) node[circ, scale=0.6]{} -- (or3.input 1);
+	\draw (noty-bus |- or3.input 2) node[circ, scale=0.6]{} -- (or3.input 2);
+	\draw (z-bus |- or3.input 3) node[circ, scale=0.6]{} -- (or3.input 3);
+	\draw (w-bus |- or3.input 4) node[circ, scale=0.6]{} -- (or3.input 4);
+	
+	\draw (x-bus |- or4.input 1) node[circ, scale=0.6]{} -- (or4.input 1);
+	\draw (noty-bus |- or4.input 2) node[circ, scale=0.6]{} -- (or4.input 2);
+	\draw (z-bus |- or4.input 3) node[circ, scale=0.6]{} -- (or4.input 3);
+	\draw (notw-bus |- or4.input 4) node[circ, scale=0.6]{} -- (or4.input 4);
+	
+	\draw (x-bus |- or5.input 1) node[circ, scale=0.6]{} -- (or5.input 1);
+	\draw (noty-bus |- or5.input 2) node[circ, scale=0.6]{} -- (or5.input 2);
+	\draw (notz-bus |- or5.input 3) node[circ, scale=0.6]{} -- (or5.input 3);
+	\draw (w-bus |- or5.input 4) node[circ, scale=0.6]{} -- (or5.input 4);
+	
+	\draw (notx-bus |- or6.input 1) node[circ, scale=0.6]{} -- (or6.input 1);
+	\draw (y-bus |- or6.input 2) node[circ, scale=0.6]{} -- (or6.input 2);
+	\draw (z-bus |- or6.input 3) node[circ, scale=0.6]{} -- (or6.input 3);
+	\draw (notw-bus |- or6.input 4) node[circ, scale=0.6]{} -- (or6.input 4);
+	
+	\draw (notx-bus |- or7.input 1) node[circ, scale=0.6]{} -- (or7.input 1);
+	\draw (y-bus |- or7.input 2) node[circ, scale=0.6]{} -- (or7.input 2);
+	\draw (notz-bus |- or7.input 3) node[circ, scale=0.6]{} -- (or7.input 3);
+	\draw (w-bus |- or7.input 4) node[circ, scale=0.6]{} -- (or7.input 4);
+	
+	\draw (notx-bus |- or8.input 1) node[circ, scale=0.6]{} -- (or8.input 1);
+	\draw (noty-bus |- or8.input 2) node[circ, scale=0.6]{} -- (or8.input 2);
+	\draw (z-bus |- or8.input 3) node[circ, scale=0.6]{} -- (or8.input 3);
+	\draw (notw-bus |- or8.input 4) node[circ, scale=0.6]{} -- (or8.input 4);
+	
+	\draw (notx-bus |- or9.input 1) node[circ, scale=0.6]{} -- (or9.input 1);
+	\draw (noty-bus |- or9.input 2) node[circ, scale=0.6]{} -- (or9.input 2);
+	\draw (notz-bus |- or9.input 3) node[circ, scale=0.6]{} -- (or9.input 3);
+	\draw (w-bus |- or9.input 4) node[circ, scale=0.6]{} -- (or9.input 4);
+	
+	% --- 3. PORTA AND FINALE (Ridimensionata) ---
+	\node[and gate US, draw, logic gate inputs=nnnnnnnnn, scale=2.5, anchor=input 5] (and1) at (10, -0.7) {};
+	
+	% Collegamenti OR -> AND (Più compatti)
+	\foreach \i in {1,...,9} {
+		\draw (or\i.output) -- ++(0.2,0) |- (and1.input \i);
+	}
+	
+	\draw (and1.output) -- ++(0.3,0) node[right] {$F$};
+	
+\end{circuitikz}
+
+
+  
+\clearpage
+
+\subsection{Circuito minimo simplificato}
+Adesso prosseguo con la rappresentazione circuitale della funzione in suo stato minimale cioe quello dato del metodo tabellare di Quine-Mcluskey: $f(x,y,z,w)=\bar{x}\bar{y}\bar{w}+x\bar{z}\bar{w}+yzw+xzw$
+
+
+\begin{circuitikz}[label distance=2pt]
+	
+	% --- 1. BUS DELLE VARIABILI (Verticali) ---
+	% Creiamo le linee per x, y, z, w e le rispettive versioni negate
+	\foreach \var/\x in {x/0, y/1.5, z/3, w/4.5} {
+		\node (\var) at (\x, 6.5) {$\var$};
+		\draw (\x, 6.2) -- (\x, -2) node[pos=0] (\var-bus) {}; % Linea diretta
+		
+		% Porta NOT per la negazione
+		\node[not gate US, draw, rotate=-90, scale=0.5] (not\var) at (\x+0.7, 5.5) {};
+		\draw (\x, 5.8) node[circ]{} -- (\x+0.7, 5.8) -- (not\var.input);
+		\draw (not\var.output) -- (\x+0.7, -2) node[pos=0] (not\var-bus) {}; % Linea negata
+	}
+	
+	% --- 2. PORTE AND (Livello dei Prodotti) ---
+	
+	% Termine 1: x'y'w'
+	\node[and gate US, draw, logic gate inputs=nnn] (and1) at (8, 4.5) {};
+	\draw (notx-bus |- and1.input 1) node[circ]{} -- (and1.input 1);
+	\draw (noty-bus |- and1.input 2) node[circ]{} -- (and1.input 2);
+	\draw (notw-bus |- and1.input 3) node[circ]{} -- (and1.input 3);
+	
+	% Termine 2: xz'w'
+	\node[and gate US, draw, logic gate inputs=nnn] (and2) at (8, 3) {};
+	\draw (x-bus |- and2.input 1) node[circ]{} -- (and2.input 1);
+	\draw (notz-bus |- and2.input 2) node[circ]{} -- (and2.input 2);
+	\draw (notw-bus |- and2.input 3) node[circ]{} -- (and2.input 3);
+	
+	% Termine 3: yzw
+	\node[and gate US, draw, logic gate inputs=nnn] (and3) at (8, 1.5) {};
+	\draw (y-bus |- and3.input 1) node[circ]{} -- (and3.input 1);
+	\draw (z-bus |- and3.input 2) node[circ]{} -- (and3.input 2);
+	\draw (w-bus |- and3.input 3) node[circ]{} -- (and3.input 3);
+	
+	% Termine 4: xzw
+	\node[and gate US, draw, logic gate inputs=nnn] (and4) at (8, 0) {};
+	\draw (x-bus |- and4.input 1) node[circ]{} -- (and4.input 1);
+	\draw (z-bus |- and4.input 2) node[circ]{} -- (and4.input 2);
+	\draw (w-bus |- and4.input 3) node[circ]{} -- (and4.input 3);
+	
+	% --- 3. PORTA OR FINALE (Livello della Somma) ---
+	\node[or gate US, draw, logic gate inputs=nnnn, scale=1.6] (or1) at (11, 2.25) {};
+	
+	% Collegamenti dalle uscite AND agli ingressi OR
+	\draw (and1.output) -- ++(0.5,0) |- (or1.input 1);
+	\draw (and2.output) -- ++(0.3,0) |- (or1.input 2);
+	\draw (and3.output) -- ++(0.3,0) |- (or1.input 3);
+	\draw (and4.output) -- ++(0.5,0) |- (or1.input 4);
+	
+	% Uscita finale del circuito
+	\draw (or1.output) -- ++(0.5,0) node[right] {$F $};
+	
+\end{circuitikz}
+
+\clearpage
+
+\section{Dichiarazione finale}
+Il lavoro di cui sopra e stato svolto da me in completa autonomia 
+\\
+
+
+\begin{flushright}
+	Bernardo Geo Vercoza Cometto \\
+	IN05A00121 \\
+	Trieste, 17 Gennaio 2026
+\end{flushright}
+
+
+
+
+
+\end{document}
